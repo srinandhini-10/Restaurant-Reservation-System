@@ -1,0 +1,39 @@
+body{
+    margin:0;
+    font-family:Poppins,sans-serif;
+    background:#fff8ef;
+}
+
+header{
+    background:#2c1810;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.checkout-container{
+    width:40%;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.checkout-container input,
+.checkout-container textarea,
+.checkout-container select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+}
+
+.checkout-container button{
+    width:100%;
+    padding:15px;
+    background:#d4af37;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-size:18px;
+}

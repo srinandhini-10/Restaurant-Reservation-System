@@ -1,0 +1,54 @@
+body{
+    font-family:Poppins,sans-serif;
+    background:#fff8ef;
+    margin:0;
+}
+
+header{
+    background:#2c1810;
+    color:white;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header button{
+    background:#d4af37;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+section{
+    width:80%;
+    margin:40px auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:15px;
+    text-align:center;
+}
+
+th{
+    background:#d4af37;
+}
+
+button{
+    background:#8b0000;
+    color:white;
+    border:none;
+    padding:8px 18px;
+    cursor:pointer;
+}
+
+#checkoutBtn{
+    margin-top:30px;
+    background:#2c1810;
+}

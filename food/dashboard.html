@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Food Paradise</title>
+</head>
+
+
+<body style="margin:0; padding:0; font-family:Arial, sans-serif; background:#f8f8f8;">
+
+
+    <!-- Navigation Bar -->
+    <header style="background:#222; padding:15px 50px;">
+
+        <nav style="display:flex; justify-content:space-between; align-items:center;">
+
+            <div style="color:#ffb703; font-size:28px; font-weight:bold;">
+                Food Paradise
+            </div>
+
+
+            <ul style="display:flex; gap:25px; list-style:none;">
+
+                <li>
+                    <a href="home.html" style="color:white; text-decoration:none;">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="reserve.html" style="color:white; text-decoration:none;">
+                        Reserve
+                    </a>
+                </li>
+
+                <li>
+                    <a href="login.html" style="color:#ffb703; text-decoration:none;">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- Dashboard Section -->
+    <section style="padding:50px;">
+
+
+        <h1 style="text-align:center; color:#333;">
+            My Dashboard
+        </h1>
+
+
+
+        <!-- Profile Card -->
+        <div style="
+            background:white;
+            width:300px;
+            padding:25px;
+            margin:30px auto;
+            text-align:center;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        ">
+
+
+            <p><b>Name:</b> <span id="displayName"></span></p>
+
+            <p><b>Email:</b> <span id="displayEmail"></span></p>
+
+            <p><b>Phone:</b> <span id="displayPhone"></span></p>
+
+        </div>
+
+
+
+        <!-- Booking Details -->
+
+        <h2 style="text-align:center;">
+            My Reservations
+        </h2>
+
+
+        <div style="
+            width:80%;
+            margin:20px auto;
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        ">
+
+
+            <table style="
+                width:100%;
+                border-collapse:collapse;
+                text-align:center;
+            ">
+
+
+                <tr style="background:#ff9800; color:white;">
+
+                    <th style="padding:12px;">Date</th>
+
+                    <th>Time</th>
+
+                    <th>Guests</th>
+
+                    <th>Table</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+
+                <tr>
+
+                    <td style="padding:12px;">10 Aug 2026</td>
+
+                    <td>7:30 PM</td>
+
+                    <td>4</td>
+
+                    <td>Table 5</td>
+
+                    <td style="color:green;">
+                        Confirmed
+                    </td>
+
+                </tr>
+
+
+            </table>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer style="
+        background:#222;
+        color:white;
+        text-align:center;
+        padding:15px;
+    ">
+
+        <p>© 2026 Food Paradise. All Rights Reserved.</p>
+
+    </footer>
+<script>
+
+document.getElementById("displayName").innerHTML =
+localStorage.getItem("userName");
+
+
+document.getElementById("displayEmail").innerHTML =
+localStorage.getItem("userEmail");
+
+
+document.getElementById("displayPhone").innerHTML =
+localStorage.getItem("userPhone");
+
+
+</script>
+
+</body>
+
+</html>

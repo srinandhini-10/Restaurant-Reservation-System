@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron Table | Cart</title>
+
+<link rel="stylesheet" href="cart.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🛒 Your Cart</h1>
+
+<a href="menu.html">
+<button>← Continue Shopping</button>
+</a>
+<nav>
+    <ul>
+    <li><a href="home.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="reserve.html">Reserve</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="cart.html" class="active">Cart</a></li>
+    <li><a href="login.html">Login</a></li>
+</ul>
+</nav>
+</header>
+
+<section>
+
+<table id="cartTable">
+
+<tr>
+<th>Food Item</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+
+</table>
+
+<h2 id="totalPrice">Total: ₹0</h2>
+
+<button onclick="window.location.href='checkout.html'">
+    Checkout
+</button>
+
+</section>
+
+<script src="js/cart.js"></script>
+</body>
+</html>

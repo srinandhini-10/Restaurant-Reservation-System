@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Successful | Saffron Table</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#fff8ef;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.success-container{
+    width:550px;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.success-container h1{
+    color:#2e8b57;
+    margin-bottom:20px;
+}
+
+.success-container p{
+    margin:10px 0;
+    color:#555;
+    font-size:16px;
+}
+
+.success-container h2{
+    color:#8b0000;
+    margin:20px 0;
+}
+
+hr{
+    margin:25px 0;
+    border:1px solid #ddd;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 28px;
+    background:#d4af37;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#b8860b;
+    transform:scale(1.05);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="success-container">
+
+<h1>🎉 Order Placed Successfully!</h1>
+
+<p>Thank you for choosing <strong>Saffron Table</strong>.</p>
+
+<p>Your delicious food is being prepared.</p>
+
+<hr>
+
+<h2>Customer Details</h2>
+
+<p><strong>Name:</strong> <span id="customerName"></span></p>
+
+<p><strong>Email:</strong> <span id="customerEmail"></span></p>
+
+<p><strong>Phone:</strong> <span id="customerPhone"></span></p>
+
+<p><strong>Address:</strong> <span id="customerAddress"></span></p>
+
+<p><strong>Payment:</strong> <span id="paymentMethod"></span></p>
+
+<a href="home.html">
+<button>🏠 Back to Home</button>
+</a>
+
+</div>
+
+<script src="js/order-success.js"></script>
+
+</body>
+</html>

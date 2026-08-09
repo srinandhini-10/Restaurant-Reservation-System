@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Reservations | Saffron Table</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#111;
+    color:#fff;
+}
+
+header{
+    background:#000;
+    color:#d4af37;
+    text-align:center;
+    padding:20px;
+    font-size:30px;
+    font-weight:bold;
+    border-bottom:3px solid #d4af37;
+}
+
+.container{
+    width:90%;
+    margin:40px auto;
+}
+
+.container h2{
+    color:#d4af37;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#1b1b1b;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th{
+    background:#d4af37;
+    color:#000;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #333;
+}
+
+tr:hover{
+    background:#222;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.approve{
+    background:#28a745;
+    color:white;
+}
+
+.cancel{
+    background:#dc3545;
+    color:white;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    border-top:1px solid #333;
+    color:#bbb;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+🍴 Manage Reservations
+</header>
+
+<div class="container">
+
+<h2>Customer Reservation Requests</h2>
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Phone</th>
+<th>Email</th>
+<th>Date</th>
+<th>Time</th>
+<th>Guests</th>
+<th>Requests</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="reservationTableBody">
+
+</tbody>
+
+</table>
+
+</div>
+
+<footer>
+
+© 2026 Saffron Table | Admin Panel
+
+</footer>
+
+<script>
+
+async function loadReservations(){
+
+    try{
+
+        const response = await fetch("http://localhost:5050/reservations");
+
+        const reservations = await response.json();
+
+        const tableBody = document.getElementById("reservationTableBody");
+
+        tableBody.innerHTML = "";
+
+        reservations.forEach((reservation)=>{
+
+            tableBody.innerHTML += `
+
+            <tr>
+
+            <td>${reservation.id}</td>
+
+            <td>${reservation.name}</td>
+
+            <td>${reservation.phone}</td>
+
+            <td>${reservation.email}</td>
+
+            <td>${reservation.reservation_date}</td>
+
+            <td>${reservation.reservation_time}</td>
+
+            <td>${reservation.guests}</td>
+
+            <td>${reservation.requests || "-"}</td>
+
+            <td>${reservation.status}</td>
+
+            <td>
+
+            <button class="approve"
+            onclick="approveReservation(${reservation.id})">
+            Approve
+            </button>
+
+            <button class="cancel"
+            onclick="rejectReservation(${reservation.id})">
+            Reject
+            </button>
+
+            </td>
+
+            </tr>
+
+            `;
+
+        });
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+
+
+async function approveReservation(id){
+
+    try{
+
+        const response = await fetch(
+
+            `http://localhost:5050/reservations/${id}/approve`,
+
+            {
+                method:"PUT"
+            }
+
+        );
+
+        const data = await response.json();
+
+        alert(data.message);
+
+        loadReservations();
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+
+
+async function rejectReservation(id){
+
+    try{
+
+        const response = await fetch(
+
+            `http://localhost:5050/reservations/${id}/reject`,
+
+            {
+                method:"PUT"
+            }
+
+        );
+
+        const data = await response.json();
+
+        alert(data.message);
+
+        loadReservations();
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+
+
+loadReservations();
+
+</script>
+
+</body>
+</html>

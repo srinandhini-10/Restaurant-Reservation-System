@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Food Paradise</title>
+</head>
+
+<body style="margin:0; padding:0; font-family:Arial, sans-serif; background:#f8f8f8;">
+
+    <!-- Navigation Bar -->
+    <header style="background:#222; padding:15px 50px;">
+
+        <nav style="display:flex; justify-content:space-between; align-items:center;">
+
+            <div style="color:#ffb703; font-size:28px; font-weight:bold;">
+                Food Paradise
+            </div>
+
+            <ul style="list-style:none; display:flex; gap:25px; margin:0;">
+
+                <li><a href="home.html" style="color:white; text-decoration:none;">Home</a></li>
+
+                <li><a href="menu.html" style="color:white; text-decoration:none;">Menu</a></li>
+
+                <li><a href="gallery.html" style="color:white; text-decoration:none;">Gallery</a></li>
+
+                <li><a href="reserve.html" style="color:white; text-decoration:none;">Reserve</a></li>
+
+                <li><a href="about.html" style="color:white; text-decoration:none;">About</a></li>
+
+                <li><a href="contact.html" style="color:white; text-decoration:none;">Contact</a></li>
+
+                <li><a href="login.html" style="color:#ffb703; text-decoration:none;">Login</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Register Section -->
+    <section style="display:flex; justify-content:center; align-items:center; min-height:80vh;">
+
+        <div style="
+            background:white;
+            width:380px;
+            padding:35px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+            text-align:center;
+        ">
+
+            <h1 style="color:#333; margin-bottom:25px;">
+                Create Account
+            </h1>
+
+            <form id="registerForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Full Name"
+                    required
+                    style="
+                    width:90%;
+                    padding:12px;
+                    margin:10px;
+                    border:1px solid #ccc;
+                    border-radius:8px;
+                    font-size:15px;
+                ">
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    required
+                    style="
+                    width:90%;
+                    padding:12px;
+                    margin:10px;
+                    border:1px solid #ccc;
+                    border-radius:8px;
+                    font-size:15px;
+                ">
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Phone Number"
+                    required
+                    style="
+                    width:90%;
+                    padding:12px;
+                    margin:10px;
+                    border:1px solid #ccc;
+                    border-radius:8px;
+                    font-size:15px;
+                ">
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create Password"
+                    required
+                    style="
+                    width:90%;
+                    padding:12px;
+                    margin:10px;
+                    border:1px solid #ccc;
+                    border-radius:8px;
+                    font-size:15px;
+                ">
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm Password"
+                    required
+                    style="
+                    width:90%;
+                    padding:12px;
+                    margin:10px;
+                    border:1px solid #ccc;
+                    border-radius:8px;
+                    font-size:15px;
+                ">
+
+                <button
+                    type="submit"
+                    style="
+                    width:95%;
+                    padding:12px;
+                    margin-top:15px;
+                    background:#ff9800;
+                    color:white;
+                    border:none;
+                    border-radius:8px;
+                    font-size:17px;
+                    cursor:pointer;
+                ">
+                    Register
+                </button>
+
+                <p style="margin-top:20px;">
+                    Already have an account?
+                    <a href="login.html" style="color:#ff9800; text-decoration:none;">
+                        Login
+                    </a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer style="
+        background:#222;
+        color:white;
+        text-align:center;
+        padding:15px;
+    ">
+        <p>© 2026 Food Paradise. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/register.js"></script>
+
+</body>
+
+</html>

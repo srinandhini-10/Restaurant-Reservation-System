@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+.navbar{
+    background:#8B0000;
+    color:white;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.navbar h2{
+    font-size:28px;
+}
+
+.navbar nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.navbar nav a:hover{
+    color:#FFD700;
+}
+
+.dashboard{
+    padding:70px 20px;
+    text-align:center;
+}
+
+.dashboard h1{
+    font-size:40px;
+    color:#8B0000;
+    margin-bottom:15px;
+}
+
+.dashboard p{
+    color:#666;
+    margin-bottom:50px;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:320px;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h2{
+    color:#8B0000;
+    margin-bottom:15px;
+}
+
+.card p{
+    margin-bottom:25px;
+}
+
+.card button{
+    background:#8B0000;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.card button:hover{
+    background:#a52a2a;
+}
+
+footer{
+    margin-top:80px;
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+<h2>🍴 Saffron Table - Admin</h2>
+
+
+<nav>
+
+<a href="admin-dashboard.html">
+Dashboard
+</a>
+
+
+<a href="manage-menu.html">
+Add Menu
+</a>
+
+
+<a href="manage-reservations.html">
+Reservations
+</a>
+
+
+<a href="#" onclick="logout()">
+Logout
+</a>
+
+
+</nav>
+
+
+</header>
+
+
+
+
+<section class="dashboard">
+
+
+<h1>
+Welcome, Admin 👋
+</h1>
+
+
+<p>
+Manage your restaurant from one place.
+</p>
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+<h2>
+🍽️ Add Menu
+</h2>
+
+
+<p>
+Add new dishes so customers can view them on the menu page.
+</p>
+
+
+<a href="manage-menu.html">
+
+<button>
+Add Dish
+</button>
+
+</a>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h2>
+📅 Reservations
+</h2>
+
+
+<p>
+View and manage customer table reservations.
+</p>
+
+
+<a href="manage-reservations.html">
+
+<button>
+View Reservations
+</button>
+
+</a>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+<footer>
+
+<p>
+© 2026 Saffron Table | Admin Panel
+</p>
+
+</footer>
+
+
+
+
+<script>
+
+
+// Protect admin dashboard
+
+if(localStorage.getItem("adminLoggedIn") !== "true"){
+
+    window.location.href="admin-login.html";
+
+}
+
+
+
+
+// Logout function
+
+function logout(){
+
+    localStorage.removeItem("adminLoggedIn");
+
+    window.location.href="admin-login.html";
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Food Paradise</title>
+</head>
+
+
+<body style="margin:0; font-family:Arial,sans-serif; background:#f8f8f8;">
+
+<!-- Header -->
+<header style="background:#222; padding:15px 50px;">
+
+    <nav style="display:flex; justify-content:space-between; align-items:center;">
+
+        <div style="color:#ffb703; font-size:28px; font-weight:bold;">
+            Food Paradise Admin
+        </div>
+
+
+        <a href="login.html"
+        style="color:white; text-decoration:none;">
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- Admin Dashboard -->
+
+<section style="padding:40px;">
+
+
+<h1 style="text-align:center; color:#333;">
+    Admin Dashboard
+</h1>
+
+
+
+<!-- Cards -->
+
+<div style="
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:40px;
+">
+
+
+<div style="
+background:white;
+width:220px;
+padding:25px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+">
+
+<h2>25</h2>
+<p>Total Reservations</p>
+
+</div>
+
+
+
+<div style="
+background:white;
+width:220px;
+padding:25px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+">
+
+<h2>50</h2>
+<p>Customers</p>
+
+</div>
+
+
+
+<div style="
+background:white;
+width:220px;
+padding:25px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+">
+
+<h2>30</h2>
+<p>Menu Items</p>
+
+</div>
+
+
+</div>
+
+
+
+
+<!-- Reservation Table -->
+
+<h2 style="margin-top:50px;">
+    Reservation Details
+</h2>
+
+
+<table style="
+width:100%;
+background:white;
+border-collapse:collapse;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+">
+
+
+<tr style="background:#ff9800; color:white;">
+
+<th style="padding:15px;">Name</th>
+<th>Date</th>
+<th>Time</th>
+<th>Guests</th>
+<th>Status</th>
+
+</tr>
+
+<tbody id="reservationData">
+
+</tbody>
+
+
+</table>
+
+
+</section>
+
+
+
+
+<footer style="
+background:#222;
+color:white;
+text-align:center;
+padding:15px;
+">
+
+<p>
+© 2026 Food Paradise
+</p>
+
+</footer>
+<script>
+
+let reservation = JSON.parse(localStorage.getItem("reservation"));
+
+
+if(reservation){
+
+document.getElementById("reservationData").innerHTML = `
+
+<tr>
+
+<td style="padding:15px;">
+${reservation.name}
+</td>
+
+<td>
+${reservation.date}
+</td>
+
+<td>
+${reservation.time}
+</td>
+
+<td>
+${reservation.guests}
+</td>
+
+<td style="color:green;">
+${reservation.status}
+</td>
+
+</tr>
+
+`;
+
+}
+
+</script>
+
+
+</body>
+</html>

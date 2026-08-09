@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports | Saffron Table</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#111;
+    color:#fff;
+}
+
+header{
+    background:#000;
+    color:#d4af37;
+    text-align:center;
+    padding:20px;
+    font-size:30px;
+    font-weight:bold;
+    border-bottom:3px solid #d4af37;
+}
+
+.container{
+    width:90%;
+    margin:40px auto;
+}
+
+.container h2{
+    color:#d4af37;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1b1b1b;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+    border:2px solid #d4af37;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 15px rgba(212,175,55,.5);
+}
+
+.card h3{
+    color:#d4af37;
+    margin-bottom:15px;
+    font-size:22px;
+}
+
+.card p{
+    font-size:32px;
+    font-weight:bold;
+}
+
+.summary{
+    margin-top:40px;
+    background:#1b1b1b;
+    padding:25px;
+    border-radius:10px;
+    border:2px solid #d4af37;
+}
+
+.summary h3{
+    color:#d4af37;
+    margin-bottom:15px;
+}
+
+.summary table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.summary th,
+.summary td{
+    padding:12px;
+    border:1px solid #333;
+    text-align:center;
+}
+
+.summary th{
+    background:#d4af37;
+    color:#000;
+}
+
+footer{
+    margin-top:40px;
+    text-align:center;
+    padding:20px;
+    border-top:1px solid #333;
+    color:#bbb;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+Reports Dashboard
+</header>
+
+<div class="container">
+
+<h2>Restaurant Statistics</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Users</h3>
+<p>120</p>
+</div>
+
+<div class="card">
+<h3>Total Reservations</h3>
+<p>85</p>
+</div>
+
+<div class="card">
+<h3>Menu Items</h3>
+<p>45</p>
+</div>
+
+<div class="card">
+<h3>Today's Bookings</h3>
+<p>18</p>
+</div>
+
+<div class="card">
+<h3>Revenue</h3>
+<p>₹75,000</p>
+</div>
+
+<div class="card">
+<h3>Cancelled Bookings</h3>
+<p>6</p>
+</div>
+
+</div>
+
+<div class="summary">
+
+<h3>Monthly Summary</h3>
+
+<table>
+
+<tr>
+<th>Month</th>
+<th>Reservations</th>
+<th>Revenue</th>
+</tr>
+
+<tr>
+<td>June</td>
+<td>150</td>
+<td>₹2,50,000</td>
+</tr>
+
+<tr>
+<td>July</td>
+<td>180</td>
+<td>₹3,10,000</td>
+</tr>
+
+<tr>
+<td>August</td>
+<td>210</td>
+<td>₹3,75,000</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Saffron Table | Admin Panel
+</footer>
+
+</body>
+</html>

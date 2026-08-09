@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Menu Management</title>
+</head>
+
+
+<body style="margin:0; font-family:Arial; background:#f8f8f8;">
+
+
+<header style="background:#222; padding:15px 50px;">
+
+<h1 style="color:#ffb703;">
+Food Paradise - Manage Menu
+</h1>
+
+</header>
+
+
+
+<section style="padding:40px;">
+
+
+<h2>Add New Food Item</h2>
+
+
+<div style="
+background:white;
+padding:25px;
+width:400px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+">
+
+
+<input id="foodName"
+placeholder="Food Name"
+style="width:90%;padding:12px;margin:10px;">
+
+
+<input id="foodPrice"
+placeholder="Price"
+style="width:90%;padding:12px;margin:10px;">
+
+
+
+<button onclick="addFood()"
+style="
+padding:12px 25px;
+background:#ff9800;
+color:white;
+border:none;
+border-radius:8px;
+">
+
+Add Item
+
+</button>
+
+
+</div>
+
+
+
+<h2 style="margin-top:40px;">
+Menu Items
+</h2>
+
+
+
+<table style="
+width:80%;
+background:white;
+border-collapse:collapse;
+text-align:center;
+">
+
+
+<thead>
+
+<tr style="background:#ff9800;color:white;">
+
+<th style="padding:15px;">
+Food Name
+</th>
+
+<th>
+Price
+</th>
+
+<th>
+Action
+</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="menuList">
+
+</tbody>
+
+
+</table>
+
+
+</section>
+
+
+
+<script src="js/admin-menu.js"></script>
+
+
+</body>
+
+</html>

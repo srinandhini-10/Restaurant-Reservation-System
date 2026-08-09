@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Saffron Table | Restaurant Reservation</title>
+<link rel="stylesheet" href="home.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#111;
+color:white;
+overflow-x:hidden;
+}
+
+/*================ NAVBAR ================*/
+
+header{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:20px 8%;
+
+background:rgba(0,0,0,.65);
+
+backdrop-filter:blur(10px);
+
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:32px;
+
+font-weight:700;
+
+color:#FFD700;
+
+}
+
+.logo span{
+
+color:white;
+
+}
+
+nav a{
+
+color:white;
+
+text-decoration:none;
+
+margin-left:35px;
+
+font-size:17px;
+
+transition:.3s;
+
+}
+
+nav a:hover{
+
+color:#FFD700;
+
+}
+
+/*=============== HERO ===============*/
+
+.hero{
+
+height:100vh;
+
+background:url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80");
+
+background-size:cover;
+
+background-position:center;
+
+display:flex;
+
+align-items:center;
+
+padding-left:8%;
+
+position:relative;
+
+}
+
+.hero::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.55);
+
+}
+
+.content{
+
+position:relative;
+
+max-width:650px;
+
+z-index:10;
+
+animation:fadeUp 1.2s ease;
+
+}
+
+.content h3{
+
+color:#FFD700;
+
+font-size:22px;
+
+margin-bottom:15px;
+
+letter-spacing:2px;
+
+}
+
+.content h1{
+
+font-size:65px;
+
+line-height:78px;
+
+margin-bottom:20px;
+
+}
+
+.content p{
+
+font-size:18px;
+
+line-height:30px;
+
+margin-bottom:35px;
+
+color:#eee;
+
+}
+
+.buttons{
+
+display:flex;
+
+gap:20px;
+
+}
+
+.btn{
+
+padding:15px 35px;
+
+border-radius:50px;
+
+text-decoration:none;
+
+font-weight:600;
+
+transition:.4s;
+
+}
+
+.reserve{
+
+background:#FFD700;
+
+color:#111;
+
+}
+
+.reserve:hover{
+
+background:white;
+
+transform:translateY(-5px);
+
+}
+
+.menu{
+
+border:2px solid white;
+
+color:white;
+
+}
+
+.menu:hover{
+
+background:white;
+
+color:#111;
+
+}
+
+.food-icons{
+
+margin-top:40px;
+
+font-size:40px;
+
+display:flex;
+
+gap:20px;
+
+animation:float 2s infinite alternate;
+
+}
+
+.food-icons span{
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.food-icons span:hover{
+
+transform:scale(1.3) rotate(10deg);
+
+}
+
+.scroll{
+
+position:absolute;
+
+bottom:30px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+font-size:30px;
+
+animation:bounce 2s infinite;
+
+color:white;
+
+}
+
+/*============= ANIMATIONS =============*/
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(80px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+@keyframes float{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translate(-50%,0);
+
+}
+
+50%{
+
+transform:translate(-50%,12px);
+
+}
+
+}
+
+/*============= MOBILE =============*/
+
+@media(max-width:900px){
+
+header{
+
+flex-direction:column;
+
+padding:20px;
+
+}
+
+nav{
+
+margin-top:15px;
+
+}
+
+nav a{
+
+margin:10px;
+
+display:inline-block;
+
+}
+
+.content h1{
+
+font-size:45px;
+
+line-height:55px;
+
+}
+
+.content{
+
+padding-right:20px;
+
+}
+
+.buttons{
+
+flex-direction:column;
+
+width:220px;
+
+}
+
+.food-icons{
+
+font-size:30px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+<header>
+
+<div class="logo">
+🍴 Saffron <span>Table</span>
+</div>
+
+<nav>
+    <ul>
+<li><a href="home.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="reserve.html">Reserve</a></li>
+<li><a href="home.html#gallery">Gallery</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="cart.html">Cart</a></li>
+<li><a href="login.html">Logout</a></li>
+<li><a href="admin-login.html">Admin Login</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+
+<div class="content">
+
+<h3>WELCOME TO SAFFRON TABLE</h3>
+
+<h1>
+A Taste You'll Remember Forever
+</h1>
+
+<p>
+
+Experience handcrafted dishes prepared with fresh ingredients,
+warm hospitality, and a cozy atmosphere. Reserve your favorite
+table today and enjoy unforgettable dining moments.
+
+</p>
+
+<div class="buttons">
+
+<a href="reserve.html" class="btn reserve">
+Reserve Table
+</a>
+
+<a href="menu.html" class="btn menu">
+View Menu
+</a>
+
+</div>
+
+<div class="food-icons">
+
+<span>🍕</span>
+
+<span>🍔</span>
+
+<span>🍝</span>
+
+<span>🥗</span>
+
+<span>🍰</span>
+
+<span>☕</span>
+
+</div>
+
+</div>
+
+<div class="scroll">
+
+<i class="fa-solid fa-angles-down"></i>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- NEXT SECTION STARTS HERE -->
+<!-- Featured Dishes -->
+<!-- Do NOT delete anything above -->
+<!-- ========================= -->
+
+<!-- ========================= -->
+<!-- Featured Dishes Section -->
+<!-- ========================= -->
+
+<section class="featured">
+
+    <div class="title">
+
+        <h4>OUR SPECIAL MENU</h4>
+
+        <h1>Featured Dishes</h1>
+
+        <p>
+            Fresh ingredients, authentic recipes and unforgettable flavors.
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <!-- Card 1 -->
+
+        <div class="card">
+
+            <img src="images/pizza.jpg" alt="Pizza">
+
+            <div class="info">
+
+                <h2>Margherita Pizza</h2>
+
+                <p>
+                    Fresh mozzarella, basil, tomatoes & cheese.
+                </p>
+
+                <div class="bottom">
+
+    <span>₹299</span>
+
+    <a href="reserve.html">
+        <button>Reserve</button>
+    </a>
+
+</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Card 2 -->
+
+        <div class="card">
+
+            <img src="images/burger.jpg" alt="Burger">
+
+            <div class="info">
+
+                <h2>Classic Burger</h2>
+
+                <p>
+                    Crispy patty, lettuce, cheese & sauces.
+                </p>
+
+                <div class="bottom">
+
+                    <span>₹249</span>
+
+                    <a href="reserve.html">
+    <button>Reserve</button>
+    </a>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Card 3 -->
+
+        <div class="card">
+
+            <img src="images/pasta.jpg" alt="Pasta">
+
+            <div class="info">
+
+                <h2>Italian Pasta</h2>
+
+                <p>
+                    Creamy Alfredo sauce with herbs.
+                </p>
+
+                <div class="bottom">
+
+                    <span>₹349</span>
+
+                    <a href="reserve.html">
+    <button>Reserve</button>
+</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Card 4 -->
+
+        <div class="card">
+
+            <img src="images/biryani.jpg" alt="Biryani">
+
+            <div class="info">
+
+                <h2>Hyderabadi Biryani</h2>
+
+                <p>
+                    Rich spices served with raita.
+                </p>
+
+                <div class="bottom">
+
+                    <span>₹399</span>
+
+                    <a href="reserve.html">
+    <button>Reserve</button>
+</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Card 5 -->
+
+        <div class="card">
+
+            <img src="images/dessert.jpg" alt="Dessert">
+
+            <div class="info">
+
+                <h2>Chocolate Dessert</h2>
+
+                <p>
+                    Soft cake with chocolate syrup.
+                </p>
+
+                <div class="bottom">
+
+                    <span>₹199</span>
+
+                    <a href="reserve.html">
+    <button>Reserve</button>
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Card 6 -->
+
+        <div class="card">
+
+            <img src="images/coffee.jpg" alt="Coffee">
+
+            <div class="info">
+
+                <h2>Premium Coffee</h2>
+
+                <p>
+                    Freshly brewed aromatic coffee.
+                </p>
+
+                <div class="bottom">
+
+                    <span>₹149</span>
+
+                    <a href="reserve.html">
+    <button>Reserve</button>
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ===========================
+        GALLERY SECTION
+=========================== -->
+<section class="gallery" id="gallery">
+
+    <div class="section-title">
+        <h4>OUR GALLERY</h4>
+        <h1>Delicious Moments</h1>
+        <p>Explore our delicious dishes and beautiful restaurant ambiance.</p>
+    </div>
+
+    <div class="gallery-container">
+
+        <img src="images/gallery1.jpg" alt="Food">
+        <img src="images/gallery2.jpg" alt="Food">
+        <img src="images/gallery3.jpg" alt="Food">
+        <img src="images/gallery4.jpg" alt="Food">
+        <img src="images/gallery5.jpg" alt="Food">
+        <img src="images/gallery6.jpg" alt="Food">
+
+    </div>
+
+</section>
+
+
+
+<!-- ===========================
+      CUSTOMER REVIEWS
+=========================== -->
+
+<section class="reviews">
+
+    <div class="section-title">
+
+        <h4>TESTIMONIALS</h4>
+
+        <h1>What Our Customers Say</h1>
+
+    </div>
+
+    <div class="review-container">
+
+        <div class="review-card">
+
+            <h2>⭐⭐⭐⭐⭐</h2>
+
+            <p>
+
+                "Amazing food and excellent service.
+                Highly recommended!"
+
+            </p>
+
+            <h3>- Priya</h3>
+
+        </div>
+
+        <div class="review-card">
+
+            <h2>⭐⭐⭐⭐⭐</h2>
+
+            <p>
+
+                "Beautiful ambience with delicious dishes.
+                Reservation was quick and easy."
+
+            </p>
+
+            <h3>- Rahul</h3>
+
+        </div>
+
+        <div class="review-card">
+
+            <h2>⭐⭐⭐⭐⭐</h2>
+
+            <p>
+
+                "One of the best restaurants I've visited.
+                Will definitely come again."
+
+            </p>
+
+            <h3>- Sneha</h3>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ===========================
+        RESERVE CTA
+=========================== -->
+
+<section class="cta">
+
+    <h1>Ready for an Amazing Dining Experience?</h1>
+
+    <p>
+
+        Reserve your table now and enjoy delicious food
+        with your friends and family.
+
+    </p>
+
+    <a href="reserve.html">
+    Reserve Your Table
+</a>
+
+</section>
+
+<!-- ===========================
+        CONTACT SECTION
+=========================== -->
+
+<section class="contact">
+
+    <div class="section-title">
+
+        <h4>CONTACT US</h4>
+
+        <h1>Visit Saffron Table</h1>
+
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-box">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            <h2>Address</h2>
+
+            <p>
+                123 Food Street,<br>
+                Vijayawada, Andhra Pradesh
+            </p>
+
+        </div>
+
+        <div class="contact-box">
+
+            <i class="fa-solid fa-phone"></i>
+
+            <h2>Phone</h2>
+
+            <p>
+                +91 9876543210
+            </p>
+
+        </div>
+
+        <div class="contact-box">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            <h2>Email</h2>
+
+            <p>
+                info@saffrontable.com
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ===========================
+        FOOTER
+=========================== -->
+
+<footer>
+
+    <div class="footer-logo">
+
+        🍴 Saffron Table
+
+    </div>
+
+    <p>
+
+        Great Food • Great Moments • Great Memories
+
+    </p>
+
+    <div class="social-icons">
+
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+
+    </div>
+
+    <p class="copyright">
+
+        © 2026 Saffron Table. All Rights Reserved.
+
+    </p>
+
+</footer>
+
+
+
+<button id="topBtn">
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+
+
+<script>
+
+window.onscroll = function () {
+
+    if (document.documentElement.scrollTop > 100) {
+        topBtn.style.display = "block";
+    } else {
+        topBtn.style.display = "none";
+    }
+
+};
+
+topBtn.onclick = function () {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+};
+
+</script>
+
+</body>
+</html>
