@@ -1,0 +1,1 @@
+Restaurent Reservation System is a web application developed with HTML ,CSS,Javascript,Express.js,and MYSQL.it enables users to reserve restarant tables,view the menu,and allows administrators to manage menu items,customer reservations,and user data through a secure backend.
